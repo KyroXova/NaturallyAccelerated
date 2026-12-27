@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "naturallyaccelerated"
+version = "${file.jarVersion}"
+displayName = "NaturallyAccelerated"
+description = "Performance optimizations for Minecraft modpacks."
+
+[[dependencies.naturallyaccelerated]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.265,21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.naturallyaccelerated]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "naturallyaccelerated.mixins.json"
