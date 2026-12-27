@@ -2,8 +2,9 @@
   "required": true,
   "minVersion": "0.8.5",
   "compatibilityLevel": "JAVA_21",
-  "plugin": "com.kyroxova.naturallyaccelerated.platform.OptimizationMixinPlugin",
+  "plugin": "com.kyroxova.naturallyaccelerated.neoforge.LoaderOptimizationPlugin",
   "package": "com.kyroxova.naturallyaccelerated.neoforge.mixin",
+  "mixins": ["StateTransitionMixin"],
   "client": ["VariantDeserializerMixin", "TextureAliasDeserializerMixin"],
   "injectors": {
     "defaultRequire": 1

@@ -2,6 +2,7 @@ package com.kyroxova.naturallyaccelerated.forge;
 
 import com.kyroxova.naturallyaccelerated.engine.WeakCanonicalizer;
 import com.kyroxova.naturallyaccelerated.platform.ClientOptimizations;
+import com.kyroxova.naturallyaccelerated.platform.CompactTransitionTable;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -29,6 +30,9 @@ public final class VariantLocations {
         if (ClientOptimizations.DIAGNOSTICS) {
             LogUtils.getLogger().info("NaturallyAccelerated variant locations enabled={}, lookups={}, shared={}",
                     ENABLED, statistics.lookups(), statistics.shared());
+            LogUtils.getLogger().info("NaturallyAccelerated compact transitions enabled={}, definitions={}, states={}",
+                    ClientOptimizations.COMPACT_TRANSITIONS, CompactTransitionTable.compactedDefinitions(),
+                    CompactTransitionTable.compactedStates());
         }
     }
 }

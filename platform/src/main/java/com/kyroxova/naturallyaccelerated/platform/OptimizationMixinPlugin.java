@@ -6,15 +6,20 @@ import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-public final class OptimizationMixinPlugin implements IMixinConfigPlugin {
+public class OptimizationMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         String mixin = mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1);
         return switch (mixin) {
             case "VariantDeserializerMixin" -> ClientOptimizations.SHARE_VARIANT_LOCATIONS;
             case "TextureAliasDeserializerMixin" -> ClientOptimizations.SHARE_TEXTURE_ALIASES;
+            case "StateTransitionMixin" -> ClientOptimizations.COMPACT_TRANSITIONS && transitionStorageAvailable();
             default -> false;
         };
+    }
+
+    protected boolean transitionStorageAvailable() {
+        return true;
     }
 
     @Override public void onLoad(String mixinPackage) {}
