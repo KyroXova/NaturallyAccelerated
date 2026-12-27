@@ -1,0 +1,23 @@
+plugins {
+    id 'base'
+}
+
+allprojects {
+    group = 'com.kyroxova.naturallyaccelerated'
+    version = '0.1.0-SNAPSHOT'
+}
+
+evaluationDependsOn(':engine')
+
+configure([project(':forge'), project(':neoforge')]) {
+    plugins.withId('java') {
+        dependencies {
+            implementation project(':engine')
+        }
+        tasks.named('jar') {
+            from(project(':engine').sourceSets.main.output)
+            from(rootProject.file('LICENSE'))
+            manifest.attributes("Implementation-Version": project.version)
+        }
+    }
+}

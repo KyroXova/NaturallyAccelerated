@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.kyroxova.naturallyaccelerated.forge.mixin",
+  "refmap": "naturallyaccelerated.refmap.json",
+  "client": ["VariantDeserializerMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
