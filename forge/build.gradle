@@ -46,7 +46,8 @@ test {
 
 [
     variantMixinTest: ['shareVariantLocations', 'expectedVariantMixin'],
-    textureMixinTest: ['shareTextureAliases', 'expectedTextureMixin']
+    textureMixinTest: ['shareTextureAliases', 'expectedTextureMixin'],
+    transitionMixinTest: ['compactTransitions', 'expectedTransitionMixin']
 ].each { taskName, options ->
     def toggleTest = tasks.register(taskName, Test) {
         testClassesDirs = sourceSets.test.output.classesDirs

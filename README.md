@@ -16,6 +16,8 @@ Add `-Dnaturallyaccelerated.shareVariantLocations=true` to the client JVM argume
 
 Add `-Dnaturallyaccelerated.shareTextureAliases=true` to share repeated texture aliases in block model JSON. Each optimization requires its own flag and attaches its parser hook only when enabled.
 
+Add `-Dnaturallyaccelerated.compactTransitions=true` to share a transition index across eligible blockstates in one definition. Small definitions, unsupported property types, and incomplete state sets use the original transition storage. The hook stays off when FerriteCore is present.
+
 ## Roadmap
 
 - Measure model bake time and retained allocations across startup and resource reload before enabling compaction by default.
