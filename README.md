@@ -14,6 +14,8 @@ Build both loader jars and run the engine tests with `./gradlew build`. Use JDK 
 
 Add `-Dnaturallyaccelerated.shareVariantLocations=true` to the client JVM arguments to opt in to sharing equal immutable model identifiers in blockstate variants. Leave it disabled when testing another optimizer that modifies variant loading. Add `-Dnaturallyaccelerated.diagnostics=true` to log lookup and replacement counts after each completed bake. Each replacement counts one reference substitution.
 
+Add `-Dnaturallyaccelerated.shareTextureAliases=true` to share repeated texture aliases in block model JSON. Each optimization requires its own flag and attaches its parser hook only when enabled.
+
 ## Roadmap
 
 - Measure model bake time and retained allocations across startup and resource reload before enabling compaction by default.
@@ -23,4 +25,4 @@ Add `-Dnaturallyaccelerated.shareVariantLocations=true` to the client JVM argume
 
 Original project code is [All Rights Reserved](LICENSE). See [artwork credits](assets/CREDITS.md).
 
-Listings pending on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/naturallyaccelerated) and [Modrinth](https://modrinth.com/project/naturally-accelerated).
+Listings pending on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/naturally-accelerated) and [Modrinth](https://modrinth.com/project/naturally-accelerated).

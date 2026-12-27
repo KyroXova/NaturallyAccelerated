@@ -21,3 +21,9 @@ configure([project(':forge'), project(':neoforge')]) {
         }
     }
 }
+
+configure([project(':forge'), project(':neoforge')]) {
+    plugins.withId('java') {
+        sourceSets.main.java.srcDir rootProject.file('platform/src/main/java')
+    }
+}

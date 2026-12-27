@@ -1,6 +1,7 @@
 package com.kyroxova.naturallyaccelerated.neoforge;
 
 import com.kyroxova.naturallyaccelerated.engine.WeakCanonicalizer;
+import com.kyroxova.naturallyaccelerated.platform.ClientOptimizations;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -10,8 +11,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 
 @EventBusSubscriber(modid = "naturallyaccelerated", value = Dist.CLIENT)
 public final class VariantLocations {
-    private static final boolean ENABLED = Boolean.getBoolean("naturallyaccelerated.shareVariantLocations");
-    private static final boolean DIAGNOSTICS = Boolean.getBoolean("naturallyaccelerated.diagnostics");
+    private static final boolean ENABLED = ClientOptimizations.SHARE_VARIANT_LOCATIONS;
     private static final WeakCanonicalizer<ResourceLocation> POOL = new WeakCanonicalizer<>(4096);
 
     private VariantLocations() {}
@@ -26,7 +26,7 @@ public final class VariantLocations {
     @SubscribeEvent
     public static void onBakingCompleted(ModelEvent.BakingCompleted event) {
         var statistics = POOL.reset();
-        if (DIAGNOSTICS) {
+        if (ClientOptimizations.DIAGNOSTICS) {
             LogUtils.getLogger().info("NaturallyAccelerated variant locations enabled={}, lookups={}, shared={}",
                     ENABLED, statistics.lookups(), statistics.shared());
         }

@@ -27,3 +27,35 @@ mixin {
 jar {
     manifest.attributes('MixinConfigs': 'naturallyaccelerated.mixins.json')
 }
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets.test.java.srcDir rootProject.file('platform/src/test/java')
+
+dependencies {
+    testImplementation 'org.spongepowered:mixin:0.8.5'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+[
+    variantMixinTest: ['shareVariantLocations', 'expectedVariantMixin'],
+    textureMixinTest: ['shareTextureAliases', 'expectedTextureMixin']
+].each { taskName, options ->
+    def toggleTest = tasks.register(taskName, Test) {
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        useJUnitPlatform()
+        systemProperty "naturallyaccelerated.${options[0]}", 'true'
+        systemProperty options[1], 'true'
+    }
+    tasks.named('check') {
+        dependsOn toggleTest
+    }
+}

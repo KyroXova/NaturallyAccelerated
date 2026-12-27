@@ -1,8 +1,9 @@
 {
   "required": true,
   "minVersion": "0.8.5",
+  "plugin": "com.kyroxova.naturallyaccelerated.platform.OptimizationMixinPlugin",
   "package": "com.kyroxova.naturallyaccelerated.neoforge.mixin",
-  "client": ["VariantDeserializerMixin"],
+  "client": ["VariantDeserializerMixin", "TextureAliasDeserializerMixin"],
   "injectors": {
     "defaultRequire": 1
   }
